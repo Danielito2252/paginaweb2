@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11 Meses ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #fde2e4, #fff1f2);
+      text-align: center;
+    }
+
+    .container {
+      padding: 30px 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      color: #c9184a;
+    }
+
+    #contador {
+      font-size: 1.5rem;
+      color: #4b2c36;
+      margin-top: -10px;
+      margin-bottom: 20px;
+    }
+
+    .gallery {
+      display: flex;
+      overflow-x: auto;
+      gap: 15px;
+      padding-bottom: 20px;
+    }
+
+    .gallery img {
+      width: 250px;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    .final {
+      margin-top: 30px;
+      font-size: 2.2rem;
+      color: #e63946;
+      font-weight: bold;
+      text-shadow: 0 0 10px #ffb3c1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>¡Felices 11 meses!?❤️</h1>
+    <div id="contador"></div>
+
+    <div class="gallery">
+      <img src="foto1.jpg" alt="Foto 1">
+      <img src="foto2.jpg" alt="Foto 2">
+      <img src="foto3.jpg" alt="Foto 3">
+      <img src="foto4.jpg" alt="Foto 4">
+    </div>
+
+    <p id="mensaje"></p>
+
+    <div class="final">Te amo con todo mi corazón ❤️</div>
+  </div>
+
+  <audio id="music" src="musica.mp3" autoplay></audio>
+
+  <script>
+    const startDate = new Date("2025-03-05"); // Cambia aquí con el día que empezaron
+    const today = new Date();
+    const diffTime = today - startDate;
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+    document.getElementById("contador").innerText =
+      "Llevamos " + diffDays + " días juntos 💕";
+
+    const text =
+      "Hoy celebramos un momento super especial… \n" +
+      "¡11 meses juntos! 🥰\n\n" +
+      "Gracias por cada sonrisa, cada abrazo y por ser la mejor parte de mi vida. 💖\n" +
+      "Este es solo un pequeño detalle para decirte cuánto te amo y cuánto te admiro.";
+
+    let i = 0;
+    const speed = 50;
+    const messageElement = document.getElementById("mensaje");
+
+    function typeWriter() {
+      if (i < text.length) {
+        messageElement.innerHTML += 
+          text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+      }
+    }
+
+    typeWriter();
+  </script>
+
+</body>
+</html>
